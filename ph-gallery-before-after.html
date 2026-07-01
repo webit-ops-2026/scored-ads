@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PH Gallery — Before vs After</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1200px;
+    height: 675px;
+    overflow: hidden;
+    background: #0a0a0a;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    flex-direction: column;
+    padding: 44px 56px 36px;
+  }
+
+  .top-label {
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.35);
+    margin-bottom: 10px;
+  }
+
+  .headline {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -.025em;
+    color: #fff;
+    margin-bottom: 28px;
+    line-height: 1.2;
+  }
+  .headline em {
+    font-style: normal;
+    background: linear-gradient(90deg, #C2693B, #E8924A);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr 40px 1fr;
+    gap: 0;
+    flex: 1;
+    align-items: stretch;
+    margin-bottom: 24px;
+  }
+
+  .card {
+    border-radius: 14px;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .card.loser {
+    background: rgba(239, 68, 68, .07);
+    border: 1px solid rgba(239, 68, 68, .2);
+  }
+  .card.winner {
+    background: rgba(34, 197, 94, .07);
+    border: 1px solid rgba(34, 197, 94, .22);
+  }
+
+  .card-tag {
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .tag-loser { color: #EF4444; }
+  .tag-winner { color: #22C55E; }
+
+  .hook-text {
+    font-size: 15px;
+    line-height: 1.5;
+    color: rgba(255,255,255,.75);
+    font-style: italic;
+    flex: 1;
+    margin: 8px 0 16px;
+  }
+
+  .score-big {
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -.04em;
+    margin-bottom: 4px;
+  }
+  .score-loser { color: #EF4444; }
+  .score-winner { color: #22C55E; }
+
+  .score-label {
+    font-size: 11px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .label-loser { color: rgba(239,68,68,.5); }
+  .label-winner { color: rgba(34,197,94,.5); }
+
+  .dims {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .dim-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+  }
+  .dim-name-s {
+    color: rgba(255,255,255,.35);
+    width: 90px;
+    flex-shrink: 0;
+  }
+  .dim-bar {
+    flex: 1;
+    height: 4px;
+    background: rgba(255,255,255,.08);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .dim-fill-r { background: #EF4444; height: 100%; border-radius: 99px; }
+  .dim-fill-g { background: #22C55E; height: 100%; border-radius: 99px; }
+  .dim-val-s {
+    font-size: 10px;
+    font-weight: 700;
+    width: 28px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .red-val { color: #EF4444; }
+  .green-val { color: #22C55E; }
+
+  .vs-col {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .vs-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: rgba(255,255,255,.35);
+    letter-spacing: .05em;
+  }
+
+  .cost-bar {
+    background: rgba(194,105,59,.1);
+    border: 1px solid rgba(194,105,59,.25);
+    border-radius: 12px;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .cost-label {
+    font-size: 12px;
+    color: rgba(255,255,255,.45);
+  }
+  .cost-amount {
+    font-size: 20px;
+    font-weight: 800;
+    color: #C2693B;
+    letter-spacing: -.02em;
+  }
+  .cost-sep {
+    width: 1px;
+    height: 28px;
+    background: rgba(194,105,59,.2);
+  }
+  .cost-right {
+    font-size: 12px;
+    color: rgba(255,255,255,.5);
+    text-align: right;
+  }
+  .cost-right strong {
+    color: #fff;
+    display: block;
+    font-size: 14px;
+    margin-bottom: 1px;
+  }
+</style>
+</head>
+<body>
+
+  <div class="top-label">What happens when you run the wrong hook</div>
+  <div class="headline">Same product. Same audience. <em>45-point difference.</em></div>
+
+  <div class="cards">
+
+    <!-- Loser card -->
+    <div class="card loser">
+      <div>
+        <div class="card-tag tag-loser">Hook A — what most brands run</div>
+        <div class="hook-text">"Get in the best shape of your life with our personal training program."</div>
+      </div>
+      <div>
+        <div class="score-big score-loser">43</div>
+        <div class="score-label label-loser">/ 100 — WEAK. Skip this.</div>
+        <div class="dims">
+          <div class="dim-row">
+            <span class="dim-name-s">Scroll-Stop</span>
+            <div class="dim-bar"><div class="dim-fill-r" style="width:38%"></div></div>
+            <span class="dim-val-s red-val">10</span>
+          </div>
+          <div class="dim-row">
+            <span class="dim-name-s">Hook Strength</span>
+            <div class="dim-bar"><div class="dim-fill-r" style="width:34%"></div></div>
+            <span class="dim-val-s red-val">8</span>
+          </div>
+          <div class="dim-row">
+            <span class="dim-name-s">15s Retention</span>
+            <div class="dim-bar"><div class="dim-fill-r" style="width:42%"></div></div>
+            <span class="dim-val-s red-val">10</span>
+          </div>
+          <div class="dim-row">
+            <span class="dim-name-s">CTA Clarity</span>
+            <div class="dim-bar"><div class="dim-fill-r" style="width:60%"></div></div>
+            <span class="dim-val-s red-val">15</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="vs-col">
+      <div class="vs-circle">VS</div>
+    </div>
+
+    <!-- Winner card -->
+    <div class="card winner">
+      <div>
+        <div class="card-tag tag-winner">Hook C — Scored.Ads winner</div>
+        <div class="hook-text">"After 40, the routine that worked at 25 won't work anymore. Here's what does."</div>
+      </div>
+      <div>
+        <div class="score-big score-winner">88</div>
+        <div class="score-label label-winner">/ 100 — STRONG. Ship this.</div>
+        <div class="dims">
+          <div class="dim-row">
+            <span class="dim-name-s">Scroll-Stop</span>
+            <div class="dim-bar"><div class="dim-fill-g" style="width:88%"></div></div>
+            <span class="dim-val-s green-val">22</span>
+          </div>
+          <div class="dim-row">
+            <span class="dim-name-s">Hook Strength</span>
+            <div class="dim-bar"><div class="dim-fill-g" style="width:84%"></div></div>
+            <span class="dim-val-s green-val">21</span>
+          </div>
+          <div class="dim-row">
+            <span class="dim-name-s">15s Retention</span>
+            <div class="dim-bar"><div class="dim-fill-g" style="width:80%"></div></div>
+            <span class="dim-val-s green-val">20</span>
+          </div>
+          <div class="dim-row">
+            <span class="dim-name-s">CTA Clarity</span>
+            <div class="dim-bar"><div class="dim-fill-g" style="width:100%"></div></div>
+            <span class="dim-val-s green-val">25</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Cost callout -->
+  <div class="cost-bar">
+    <div>
+      <div class="cost-label">Estimated annual cost of running Hook A over Hook C</div>
+      <div class="cost-amount">$78,000 — $120,000 / year</div>
+    </div>
+    <div class="cost-sep"></div>
+    <div class="cost-right">
+      <strong>$99 to find out which hook wins</strong>
+      before your first dollar goes to Meta — scored-ads.surge.sh
+    </div>
+  </div>
+
+</body>
+</html>

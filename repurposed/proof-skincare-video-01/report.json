@@ -1,0 +1,172 @@
+{
+  "source": "C:\\Users\\yalib\\Desktop\\NEW WEBIT\\landing\\proof-skincare-video-01.mp4",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.96,
+      "text": "Stop wasting money on serums that can't absorb."
+    },
+    {
+      "start": 2.96,
+      "end": 6.76,
+      "text": "This vitamin C serum uses nano and capsidation technology"
+    },
+    {
+      "start": 6.76,
+      "end": 8.72,
+      "text": "so it sinks in fast."
+    },
+    {
+      "start": 8.72,
+      "end": 10.16,
+      "text": "I've used it for 30 days."
+    },
+    {
+      "start": 10.16,
+      "end": 12.4,
+      "text": "My skin looks brighter and smoother."
+    },
+    {
+      "start": 13.6,
+      "end": 15.040000000000001,
+      "text": "Seriously, try it."
+    }
+  ],
+  "all_windows": [
+    {
+      "start": 0.0,
+      "end": 6.76,
+      "duration": 6.76,
+      "text": "Stop wasting money on serums that can't absorb. This vitamin C serum uses nano and capsidation technology",
+      "score": 1.48,
+      "reasons": [
+        "\\bstop\\b"
+      ]
+    },
+    {
+      "start": 0.0,
+      "end": 8.72,
+      "duration": 8.72,
+      "text": "Stop wasting money on serums that can't absorb. This vitamin C serum uses nano and capsidation technology so it sinks in fast.",
+      "score": 1.15,
+      "reasons": [
+        "\\bstop\\b"
+      ]
+    },
+    {
+      "start": 0.0,
+      "end": 10.16,
+      "duration": 10.16,
+      "text": "Stop wasting money on serums that can't absorb. This vitamin C serum uses nano and capsidation technology so it sinks in fast. I've used it for 30 days.",
+      "score": 2.46,
+      "reasons": [
+        "\\bstop\\b",
+        "has-number"
+      ]
+    },
+    {
+      "start": 0.0,
+      "end": 12.4,
+      "duration": 12.4,
+      "text": "Stop wasting money on serums that can't absorb. This vitamin C serum uses nano and capsidation technology so it sinks in fast. I've used it for 30 days. My skin looks brighter and smoother.",
+      "score": 2.02,
+      "reasons": [
+        "\\bstop\\b",
+        "has-number"
+      ]
+    },
+    {
+      "start": 0.0,
+      "end": 15.04,
+      "duration": 15.04,
+      "text": "Stop wasting money on serums that can't absorb. This vitamin C serum uses nano and capsidation technology so it sinks in fast. I've used it for 30 days. My skin looks brighter and smoother. Seriously, try it.",
+      "score": 1.66,
+      "reasons": [
+        "\\bstop\\b",
+        "has-number"
+      ]
+    },
+    {
+      "start": 2.96,
+      "end": 8.72,
+      "duration": 5.76,
+      "text": "This vitamin C serum uses nano and capsidation technology so it sinks in fast.",
+      "score": 0.0,
+      "reasons": []
+    },
+    {
+      "start": 2.96,
+      "end": 10.16,
+      "duration": 7.2,
+      "text": "This vitamin C serum uses nano and capsidation technology so it sinks in fast. I've used it for 30 days.",
+      "score": 2.08,
+      "reasons": [
+        "has-number"
+      ]
+    },
+    {
+      "start": 2.96,
+      "end": 12.4,
+      "duration": 9.44,
+      "text": "This vitamin C serum uses nano and capsidation technology so it sinks in fast. I've used it for 30 days. My skin looks brighter and smoother.",
+      "score": 1.59,
+      "reasons": [
+        "has-number"
+      ]
+    },
+    {
+      "start": 2.96,
+      "end": 15.04,
+      "duration": 12.08,
+      "text": "This vitamin C serum uses nano and capsidation technology so it sinks in fast. I've used it for 30 days. My skin looks brighter and smoother. Seriously, try it.",
+      "score": 1.24,
+      "reasons": [
+        "has-number"
+      ]
+    },
+    {
+      "start": 6.76,
+      "end": 12.4,
+      "duration": 5.64,
+      "text": "so it sinks in fast. I've used it for 30 days. My skin looks brighter and smoother.",
+      "score": 2.66,
+      "reasons": [
+        "has-number"
+      ],
+      "file": "C:\\Users\\yalib\\Desktop\\NEW WEBIT\\landing\\repurposed\\proof-skincare-video-01\\clip_01.mp4"
+    },
+    {
+      "start": 6.76,
+      "end": 15.04,
+      "duration": 8.28,
+      "text": "so it sinks in fast. I've used it for 30 days. My skin looks brighter and smoother. Seriously, try it.",
+      "score": 1.81,
+      "reasons": [
+        "has-number"
+      ]
+    },
+    {
+      "start": 8.72,
+      "end": 15.04,
+      "duration": 6.32,
+      "text": "I've used it for 30 days. My skin looks brighter and smoother. Seriously, try it.",
+      "score": 2.37,
+      "reasons": [
+        "has-number"
+      ]
+    }
+  ],
+  "top_clips": [
+    {
+      "start": 6.76,
+      "end": 12.4,
+      "duration": 5.64,
+      "text": "so it sinks in fast. I've used it for 30 days. My skin looks brighter and smoother.",
+      "score": 2.66,
+      "reasons": [
+        "has-number"
+      ],
+      "file": "C:\\Users\\yalib\\Desktop\\NEW WEBIT\\landing\\repurposed\\proof-skincare-video-01\\clip_01.mp4"
+    }
+  ]
+}

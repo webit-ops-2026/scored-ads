@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Scored Ads — AI video ads, virality-scored before you pay</title>
+<style>
+  :root{
+    --bg:#F7F4EF;        /* warm cream */
+    --ink:#2A2724;       /* charcoal, not black */
+    --muted:#6F6A63;
+    --line:#E7E1D7;
+    --accent:#C2693B;    /* warm terracotta — single accent */
+    --card:#FFFDF9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+    line-height:1.55;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  header{padding:28px 0;display:flex;align-items:center;justify-content:space-between}
+  .logo{font-weight:700;letter-spacing:-.02em;font-size:19px}
+  .logo span{color:var(--accent)}
+  nav a{color:var(--muted);text-decoration:none;font-size:14px;margin-left:22px}
+  nav a:hover{color:var(--ink)}
+
+  .hero{padding:72px 0 56px;text-align:center}
+  .hero h1{
+    font-size:clamp(34px,6vw,60px);line-height:1.05;letter-spacing:-.03em;
+    font-weight:700;max-width:14ch;margin:0 auto 22px;
+  }
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p{font-size:clamp(17px,2.4vw,21px);color:var(--muted);max-width:54ch;margin:0 auto 34px}
+  .cta{
+    display:inline-block;background:var(--accent);color:#fff;text-decoration:none;
+    font-weight:600;font-size:16px;padding:15px 30px;border-radius:999px;
+    transition:transform .15s ease,box-shadow .15s ease;
+    box-shadow:0 8px 24px rgba(194,105,59,.25);
+  }
+  .cta:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(194,105,59,.32)}
+  .cta.ghost{background:transparent;color:var(--ink);box-shadow:none;border:1px solid var(--line);margin-left:10px}
+  .cta.ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+
+  .reel{padding:18px 0 64px}
+  .reel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .slot{
+    aspect-ratio:9/16;border-radius:18px;overflow:hidden;
+    display:flex;flex-direction:column;justify-content:space-between;padding:20px;position:relative;
+  }
+  .slot-1{background:url('proof-skincare-01.png') center/cover no-repeat}
+  .slot-1::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.6) 100%);border-radius:18px;z-index:0}
+  .slot-1 .slot-top,.slot-1 .slot-hook,.slot-1 .slot-bottom{position:relative;z-index:1}
+  .slot-2{background:url('proof-gym-02.png') center/cover no-repeat}
+  .slot-2::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,.7) 100%);border-radius:18px;z-index:0}
+  .slot-2 .slot-top,.slot-2 .slot-hook,.slot-2 .slot-bottom{position:relative;z-index:1}
+  .slot-3{background:url('proof-supplement-02.png') center/cover no-repeat}
+  .slot-3::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,.65) 100%);border-radius:18px;z-index:0}
+  .slot-3 .slot-top,.slot-3 .slot-hook,.slot-3 .slot-bottom{position:relative;z-index:1}
+  .slot-top{display:flex;justify-content:space-between;align-items:flex-start}
+  .slot-score-big{font-size:48px;font-weight:800;color:var(--accent);letter-spacing:-.04em;line-height:1}
+  .slot-score-big small{display:block;font-size:12px;color:rgba(255,255,255,.4);font-weight:400;letter-spacing:.04em}
+  .slot-niche{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;background:rgba(255,255,255,.1);color:rgba(255,255,255,.55);padding:4px 10px;border-radius:100px}
+  .slot-hook{flex:1;display:flex;align-items:center;justify-content:center;padding:16px 4px;text-align:center}
+  .slot-hook em{font-size:clamp(13px,1.4vw,15px);font-style:italic;font-weight:600;color:#fff;line-height:1.4}
+  .slot-bottom{display:flex;flex-direction:column;gap:6px}
+  .slot-row{display:flex;align-items:center;gap:8px}
+  .slot-lbl{font-size:10px;color:rgba(255,255,255,.38);width:76px;flex-shrink:0}
+  .slot-bw{flex:1;background:rgba(255,255,255,.1);border-radius:100px;height:3px;overflow:hidden}
+  .slot-b{height:100%;border-radius:100px;background:var(--accent)}
+  .slot-val{font-size:10px;color:rgba(255,255,255,.55);font-weight:600;width:18px;text-align:right}
+  .slot-winner{margin-top:6px;text-align:center;font-size:10px;font-weight:700;letter-spacing:.05em;color:#2A6B47;background:#D6F0E0;padding:4px 10px;border-radius:100px}
+
+  section{padding:56px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(24px,4vw,34px);letter-spacing:-.02em;margin-bottom:8px}
+  .sub{color:var(--muted);margin-bottom:34px;max-width:56ch}
+
+  .steps,.why{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .step,.feat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+  .step b{display:block;font-size:13px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+  .feat .ic{font-size:22px;margin-bottom:10px}
+  .feat h3{font-size:17px;margin-bottom:6px}
+  .feat p{color:var(--muted);font-size:15px}
+
+  .pkgs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .pkg{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;text-align:center}
+  .pkg.featured{border-color:var(--accent);box-shadow:0 14px 40px rgba(194,105,59,.12)}
+  .pkg h3{font-size:18px;margin-bottom:6px}
+  .pkg .price{font-size:30px;font-weight:700;letter-spacing:-.02em;margin:10px 0 4px}
+  .pkg .price span{font-size:14px;color:var(--muted);font-weight:500}
+  .pkg ul{list-style:none;text-align:left;margin:18px 0 0;color:var(--muted);font-size:14px}
+  .pkg li{padding:7px 0;border-top:1px solid var(--line)}
+
+  .score-section{padding:56px 0;border-top:1px solid var(--line)}
+  .score-card{max-width:420px;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:32px;margin:0 auto;position:relative}
+  .score-card .badge{position:absolute;top:24px;right:24px;background:#D6F0E0;color:#2A6B47;font-size:12px;font-weight:700;padding:4px 12px;border-radius:100px;letter-spacing:.04em}
+  .score-card .score-num{font-size:58px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1}
+  .score-card .score-label{font-size:13px;color:var(--muted);margin-top:2px;margin-bottom:24px}
+  .score-rows{display:flex;flex-direction:column;gap:12px}
+  .score-row{display:flex;align-items:center;gap:12px}
+  .score-row .row-label{font-size:14px;color:var(--muted);width:160px;flex-shrink:0}
+  .score-bar-wrap{flex:1;background:var(--line);border-radius:100px;height:6px;overflow:hidden}
+  .score-bar{height:100%;border-radius:100px;background:var(--accent)}
+  .score-row .row-val{font-size:14px;font-weight:600;width:34px;text-align:right;color:var(--ink)}
+  .score-note{font-size:12px;color:var(--muted);margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+
+  .close{text-align:center}
+  .close h2{margin-bottom:14px}
+  .guarantee{color:var(--muted);margin-top:18px;font-size:15px}
+
+  footer{padding:40px 0;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+
+  @media(max-width:760px){
+    .reel-grid,.steps,.why,.pkgs{grid-template-columns:1fr}
+    nav{display:none}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">Scored<span>.</span>Ads</div>
+      <nav>
+        <a href="audit.html">Free audit</a>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#start">Start</a>
+      </nav>
+    </header>
+  </div>
+
+  <div class="wrap hero">
+    <h1>Stop <em>guessing</em> if your ad will work.</h1>
+    <p>Scored.Ads is an AI platform that generates 3 hook variations from your product image, scores each one for virality, and delivers the winner — with a full report. No agency. No calls. 48 hours, $99.</p>
+    <a class="cta" href="start.html">Score my first ad — $99</a>
+    <a class="cta ghost" href="audit.html">Free hook audit →</a>
+  </div>
+
+  <div class="wrap reel">
+    <div class="reel-grid">
+
+      <div class="slot slot-1">
+        <video autoplay muted loop playsinline src="proof-skincare-video-01.mp4" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:18px;z-index:0"></video>
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.6) 100%);border-radius:18px;z-index:1"></div>
+        <div class="slot-top" style="position:relative;z-index:2">
+          <div class="slot-score-big">88<small>/ 100</small></div>
+          <span class="slot-niche">DTC Skincare</span>
+        </div>
+        <div class="slot-hook" style="position:relative;z-index:2"><em>"Stop wasting money on serums that can't absorb."</em></div>
+        <div class="slot-bottom" style="position:relative;z-index:2">
+          <div class="slot-row"><span class="slot-lbl">Scroll-stop</span><div class="slot-bw"><div class="slot-b" style="width:91%"></div></div><span class="slot-val">91</span></div>
+          <div class="slot-row"><span class="slot-lbl">Hook strength</span><div class="slot-bw"><div class="slot-b" style="width:88%"></div></div><span class="slot-val">88</span></div>
+          <div class="slot-row"><span class="slot-lbl">Retention</span><div class="slot-bw"><div class="slot-b" style="width:85%"></div></div><span class="slot-val">85</span></div>
+          <div class="slot-row"><span class="slot-lbl">CTA clarity</span><div class="slot-bw"><div class="slot-b" style="width:89%"></div></div><span class="slot-val">89</span></div>
+          <div class="slot-winner">WINNER — Delivered</div>
+        </div>
+      </div>
+
+      <div class="slot slot-2">
+        <video autoplay muted loop playsinline src="proof-gym-video-01.mp4" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:18px;z-index:0"></video>
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,.7) 100%);border-radius:18px;z-index:1"></div>
+        <div class="slot-top" style="position:relative;z-index:2">
+          <div class="slot-score-big">84<small>/ 100</small></div>
+          <span class="slot-niche">Local Gym</span>
+        </div>
+        <div class="slot-hook" style="position:relative;z-index:2"><em>"You don't need motivation. You need a room that expects you."</em></div>
+        <div class="slot-bottom">
+          <div class="slot-row"><span class="slot-lbl">Scroll-stop</span><div class="slot-bw"><div class="slot-b" style="width:87%"></div></div><span class="slot-val">87</span></div>
+          <div class="slot-row"><span class="slot-lbl">Hook strength</span><div class="slot-bw"><div class="slot-b" style="width:84%"></div></div><span class="slot-val">84</span></div>
+          <div class="slot-row"><span class="slot-lbl">Retention</span><div class="slot-bw"><div class="slot-b" style="width:80%"></div></div><span class="slot-val">80</span></div>
+          <div class="slot-row"><span class="slot-lbl">CTA clarity</span><div class="slot-bw"><div class="slot-b" style="width:83%"></div></div><span class="slot-val">83</span></div>
+          <div class="slot-winner">WINNER — Delivered</div>
+        </div>
+      </div>
+
+      <div class="slot slot-3">
+        <video autoplay muted loop playsinline src="proof-supplement-video-01.mp4" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:18px;z-index:0"></video>
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,.7) 100%);border-radius:18px;z-index:1"></div>
+        <div class="slot-top" style="position:relative;z-index:2">
+          <div class="slot-score-big">79<small>/ 100</small></div>
+          <span class="slot-niche">Supplement</span>
+        </div>
+        <div class="slot-hook" style="position:relative;z-index:2"><em>"Your protein isn't failing you. Your absorption is."</em></div>
+        <div class="slot-bottom" style="position:relative;z-index:2">
+          <div class="slot-row"><span class="slot-lbl">Scroll-stop</span><div class="slot-bw"><div class="slot-b" style="width:82%"></div></div><span class="slot-val">82</span></div>
+          <div class="slot-row"><span class="slot-lbl">Hook strength</span><div class="slot-bw"><div class="slot-b" style="width:79%"></div></div><span class="slot-val">79</span></div>
+          <div class="slot-row"><span class="slot-lbl">Retention</span><div class="slot-bw"><div class="slot-b" style="width:76%"></div></div><span class="slot-val">76</span></div>
+          <div class="slot-row"><span class="slot-lbl">CTA clarity</span><div class="slot-bw"><div class="slot-b" style="width:80%"></div></div><span class="slot-val">80</span></div>
+          <div class="slot-winner">WINNER — Delivered</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <section id="how" class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">Upload. Score. Post. No calls, no agencies, no guessing.</p>
+    <div class="steps">
+      <div class="step"><b>01 — Submit</b>Upload your product image and one sentence about what you sell. That's the entire brief. No calls, no meetings.</div>
+      <div class="step"><b>02 — AI Generates + Scores</b>The platform generates 3 hook variants and runs each through the virality predictor. You never see the losers — only the winner gets delivered.</div>
+      <div class="step"><b>03 — Receive & Publish</b>In 48 hours: winning ad (vertical + square format) + full score report showing every metric. Ready to upload to Meta, TikTok, or Instagram immediately.</div>
+    </div>
+  </section>
+
+  <section class="score-section wrap">
+    <h2>What the score looks like</h2>
+    <p class="sub">Before we deliver anything, you get this report. Every metric. No guessing. <a href="score-report-example.html" style="color:var(--accent);text-decoration:none;font-weight:600">See a full example report →</a></p>
+    <div class="score-card">
+      <div class="badge">✓ Approved</div>
+      <div class="score-num">82</div>
+      <div class="score-label">Virality score — Hook variant B · Lumé Night Serum</div>
+      <div class="score-rows">
+        <div class="score-row">
+          <span class="row-label">Hook strength</span>
+          <div class="score-bar-wrap"><div class="score-bar" style="width:90%"></div></div>
+          <span class="row-val">90</span>
+        </div>
+        <div class="score-row">
+          <span class="row-label">Scroll-stop rate</span>
+          <div class="score-bar-wrap"><div class="score-bar" style="width:84%"></div></div>
+          <span class="row-val">84</span>
+        </div>
+        <div class="score-row">
+          <span class="row-label">Retention (15s)</span>
+          <div class="score-bar-wrap"><div class="score-bar" style="width:78%"></div></div>
+          <span class="row-val">78</span>
+        </div>
+        <div class="score-row">
+          <span class="row-label">CTA clarity</span>
+          <div class="score-bar-wrap"><div class="score-bar" style="width:80%"></div></div>
+          <span class="row-val">80</span>
+        </div>
+      </div>
+      <p class="score-note">We scored 3 hook variants. Variant B won. Variants A (71) and C (68) were not delivered — you only see the winner.</p>
+    </div>
+    <div style="text-align:center;margin-top:24px"><a href="score-report-example.html" class="cta ghost" style="font-size:15px;padding:12px 28px">See the full score report example →</a></div>
+  </section>
+
+  <section class="wrap">
+    <h2>Why us</h2>
+    <p class="sub">Most freelancers guess. We don't.</p>
+    <div class="why">
+      <div class="feat"><div class="ic">—</div><h3>Data, not guesses</h3><p>Every ad is scored across 4 virality metrics before delivery. You see the number, not just a video you hope works.</p></div>
+      <div class="feat"><div class="ic">—</div><h3>48-hour platform</h3><p>Submit a brief online. The platform runs — no crew, no studio, no calls. Scored ad in your inbox.</p></div>
+      <div class="feat"><div class="ic">—</div><h3>3 hooks tested, 1 winner</h3><p>The AI tests 3 hook variations per ad. You only receive the one that scored highest. Losers stay invisible.</p></div>
+    </div>
+  </section>
+
+  <section id="pricing" class="wrap">
+    <h2>Pricing</h2>
+    <p class="sub">Pay per ad, or subscribe and never run out of scored creative.</p>
+    <div class="pkgs">
+      <div class="pkg">
+        <h3>Single</h3>
+        <div class="price">$99</div>
+        <ul><li>3 hook variations generated</li><li>Virality score for all 3</li><li>Winner delivered (vertical + square)</li><li>Full score report included</li><li>48-hour turnaround</li></ul>
+      </div>
+      <div class="pkg featured">
+        <h3>Starter</h3>
+        <div class="price">$299<span>/mo</span></div>
+        <ul><li>4 scored ad sets / month</li><li>Score report with every delivery</li><li>3 hook variants per ad</li><li>Priority 24h turnaround</li></ul>
+      </div>
+      <div class="pkg">
+        <h3>Growth</h3>
+        <div class="price">$799<span>/mo</span></div>
+        <ul><li>12 scored ads / month</li><li>Multi-product campaigns</li><li>Monthly creative strategy session</li><li>Score report + performance review</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>Questions</h2>
+    <p class="sub">The ones we actually get asked.</p>
+    <div class="steps">
+      <div class="step"><b>How does it actually work?</b>You submit a brief online ($99, no calls). The platform generates 3 hook variations from your product image, scores each, and emails you the winner + full report in 48 hours.</div>
+      <div class="step"><b>What do you need from me?</b>Your product image and one sentence describing what you sell. That's it. The platform handles hooks, video production, scoring, and delivery.</div>
+      <div class="step"><b>How long does it take?</b>48 hours from submission to scored ad in your inbox. Subscribers get priority 24h turnaround.</div>
+    </div>
+    <div class="steps" style="margin-top:22px">
+      <div class="step"><b>What's a virality score?</b>A number (0–100) across 4 metrics: scroll-stop rate, hook strength, retention curve, and CTA clarity. We score before delivery — you see the number, not just the video.</div>
+      <div class="step"><b>Can I see the score report first?</b>Yes. <a href="score-report-example.html" style="color:var(--accent);text-decoration:none;font-weight:600">Click here to see a full example →</a> — no email needed. This is exactly what you'd receive for your product.</div>
+      <div class="step"><b>Do you work with any type of product?</b>DTC products, local service businesses, supplements, skincare, fitness. If you run ads, we can score them. If the product is a bad fit, we'll say so upfront.</div>
+    </div>
+  </section>
+
+  <section id="start" class="wrap close">
+    <h2>Stop running ads you haven't tested.</h2>
+    <p class="sub" style="margin-inline:auto">Submit your product image. The platform generates, scores, and delivers the winning ad in 48 hours — full virality report included. Know the number before you spend a dollar.</p>
+    <a class="cta" href="start.html">Score my first ad — $99</a>
+    <p class="guarantee">48h delivery · Full score report · Winner-only delivery · No calls</p>
+  </section>
+
+  <div class="wrap"><footer>© 2026 Scored.Ads — AI ad platform, virality-scored before you pay.</footer></div>
+</body>
+</html>

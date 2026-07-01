@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Start Your Scored Ad — Scored.Ads</title>
+<style>
+  :root{
+    --bg:#F7F4EF;
+    --ink:#2A2724;
+    --muted:#6F6A63;
+    --line:#E7E1D7;
+    --accent:#C2693B;
+    --card:#FFFDF9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+    line-height:1.6;-webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:0 24px}
+
+  header{padding:28px 0}
+  .logo{font-weight:700;letter-spacing:-.02em;font-size:19px}
+  .logo span{color:var(--accent)}
+
+  .hero{padding:48px 0 36px}
+  .hero h1{font-size:clamp(28px,5vw,40px);letter-spacing:-.03em;font-weight:700;line-height:1.1;margin-bottom:12px}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p{color:var(--muted);font-size:17px;max-width:52ch}
+
+  .steps-mini{display:flex;gap:24px;margin:28px 0;flex-wrap:wrap}
+  .step-mini{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+  .step-mini .num{background:var(--accent);color:#fff;font-weight:700;font-size:11px;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+  .form-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:36px;margin-bottom:48px}
+
+  .field{margin-bottom:24px}
+  label{display:block;font-size:14px;font-weight:600;margin-bottom:7px;color:var(--ink)}
+  label small{font-weight:400;color:var(--muted);margin-left:4px}
+  input[type=text],input[type=email],textarea,select{
+    width:100%;padding:13px 16px;
+    background:#fff;border:1.5px solid var(--line);border-radius:12px;
+    font-size:15px;color:var(--ink);
+    font-family:inherit;
+    transition:border-color .15s;
+    outline:none;
+  }
+  input[type=text]:focus,input[type=email]:focus,textarea:focus,select:focus{border-color:var(--accent)}
+  textarea{resize:vertical;min-height:90px}
+
+  .upload-area{
+    border:2px dashed var(--line);border-radius:12px;padding:28px;text-align:center;
+    cursor:pointer;transition:border-color .15s,background .15s;
+  }
+  .upload-area:hover{border-color:var(--accent);background:rgba(194,105,59,.04)}
+  .upload-area input{display:none}
+  .upload-area .icon{font-size:28px;margin-bottom:8px}
+  .upload-area p{font-size:14px;color:var(--muted)}
+  .upload-area p strong{color:var(--ink)}
+  .file-chosen{font-size:13px;color:var(--accent);margin-top:8px;display:none}
+
+  .char-count{font-size:12px;color:var(--muted);text-align:right;margin-top:4px}
+
+  .divider{border:none;border-top:1px solid var(--line);margin:28px 0}
+
+  .submit-btn{
+    width:100%;background:var(--accent);color:#fff;border:none;
+    font-size:16px;font-weight:600;padding:16px;border-radius:12px;
+    cursor:pointer;transition:transform .15s,box-shadow .15s;
+    font-family:inherit;
+    box-shadow:0 8px 24px rgba(194,105,59,.25);
+  }
+  .submit-btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(194,105,59,.32)}
+  .submit-note{font-size:13px;color:var(--muted);text-align:center;margin-top:12px}
+
+  .guarantee-bar{
+    background:var(--ink);color:#fff;border-radius:14px;padding:20px 24px;
+    display:flex;gap:16px;align-items:flex-start;margin-bottom:48px;
+  }
+  .guarantee-bar .g-icon{font-size:22px;flex-shrink:0;margin-top:2px}
+  .guarantee-bar h4{font-size:15px;font-weight:700;margin-bottom:3px}
+  .guarantee-bar p{font-size:14px;color:rgba(255,255,255,.55)}
+
+  footer{padding:32px 0;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+
+  @media(max-width:500px){
+    .form-card{padding:24px 20px}
+    .steps-mini{flex-direction:column;gap:12px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo">Scored<span>.</span>Ads</div>
+  </header>
+
+  <div class="hero">
+    <h1>Let's build your <em>scored ad.</em></h1>
+    <p>Two steps: pay below, then fill in your brief. We deliver the winner + full score report in 48 hours.</p>
+    <div class="steps-mini">
+      <div class="step-mini"><div class="num">1</div>Pay $99</div>
+      <div class="step-mini"><div class="num">2</div>Fill brief (3 min)</div>
+      <div class="step-mini"><div class="num">3</div>Winner ad delivered (48h)</div>
+    </div>
+  </div>
+
+  <!-- PAYMENT BLOCK -->
+  <div style="background:var(--ink);border-radius:18px;padding:28px 32px;margin-bottom:28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
+    <div>
+      <div style="font-size:13px;color:rgba(255,255,255,.5);margin-bottom:4px;letter-spacing:.05em;text-transform:uppercase">Step 1 — Payment</div>
+      <div style="font-size:30px;font-weight:800;color:#fff;letter-spacing:-.03em">$99</div>
+      <div style="font-size:13px;color:rgba(255,255,255,.45);margin-top:3px">One scored ad · Full report · 48h delivery</div>
+    </div>
+    <a href="https://paypal.me/orianborovik/99USD" target="_blank" rel="noopener" style="display:inline-block;background:#C2693B;color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:14px 28px;border-radius:12px;white-space:nowrap">Pay $99 on PayPal →</a>
+  </div>
+  <div style="font-size:13px;color:var(--muted);margin-bottom:28px;padding:0 4px">After paying, fill in your brief below. Include your PayPal transaction ID so we can match your order.</div>
+
+  <div class="form-card">
+    <form id="briefForm" action="https://formsubmit.co/orianborovik@gmail.com" method="POST" enctype="multipart/form-data">
+      <input type="hidden" name="_subject" value="Scored.Ads — New Order Brief" />
+      <input type="hidden" name="_next" value="https://scored-ads.surge.sh/thankyou.html" />
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="hidden" name="_template" value="box" />
+
+      <div class="field">
+        <label>PayPal Transaction ID <small>(from your payment confirmation email)</small></label>
+        <input type="text" name="paypal_id" placeholder="e.g. 3YL123456789012345" required />
+      </div>
+
+      <div class="field">
+        <label>Your name <small>(first name is fine)</small></label>
+        <input type="text" name="name" placeholder="Alex" required />
+      </div>
+
+      <div class="field">
+        <label>Your email <small>(where we'll deliver the ad)</small></label>
+        <input type="email" name="email" placeholder="alex@brand.com" required />
+      </div>
+
+      <hr class="divider" />
+
+      <div class="field">
+        <label>Product name</label>
+        <input type="text" name="product_name" placeholder="e.g. Lumé Vitamin C Night Serum" required />
+      </div>
+
+      <div class="field">
+        <label>Product website or Instagram <small>(optional)</small></label>
+        <input type="text" name="product_link" placeholder="yourstore.com or @yourbrand" />
+      </div>
+
+      <div class="field">
+        <label>Describe your product in one sentence <small>(what it does and who buys it)</small></label>
+        <textarea name="product_desc" placeholder="A vitamin C serum for women 28–45 who want brighter skin without harsh chemicals." required maxlength="200"></textarea>
+        <div class="char-count">Max 200 characters</div>
+      </div>
+
+      <div class="field">
+        <label>What feeling do you want a viewer to have in the first 3 seconds?</label>
+        <textarea name="hook_feeling" placeholder="I want them to feel like they've been wasting money on the wrong products — and that mine is finally the fix." required maxlength="200"></textarea>
+        <div class="char-count">Max 200 characters</div>
+      </div>
+
+      <div class="field">
+        <label>Any hook angles to AVOID? <small>(optional)</small></label>
+        <input type="text" name="avoid" placeholder="e.g. don't use before/after comparisons, avoid mentioning price" />
+      </div>
+
+      <div class="field">
+        <label>Product image <small>(optional — we'll generate one if you skip)</small></label>
+        <div class="upload-area" onclick="document.getElementById('imgUpload').click()">
+          <input type="file" id="imgUpload" name="product_image" accept="image/*" onchange="document.querySelector('.file-chosen').style.display='block';document.querySelector('.file-chosen').textContent='✓ ' + this.files[0].name" />
+          <div class="icon">—</div>
+          <p><strong>Attach your best product photo</strong><br>or skip — we'll generate a cinematic shot</p>
+          <div class="file-chosen"></div>
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <button type="submit" class="submit-btn">Submit my brief →</button>
+      <p class="submit-note">Your brief is sent directly to us. Delivery in 48 hours.</p>
+    </form>
+  </div>
+
+  <div class="guarantee-bar">
+    <div class="g-icon">—</div>
+    <div>
+      <h4>48-hour delivery guarantee</h4>
+      <p>If we can't deliver within 48 hours of receiving your brief, you get a full refund. No questions.</p>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 Scored.Ads &nbsp;·&nbsp; <a href="index.html" style="color:var(--muted)">Back to home</a> &nbsp;·&nbsp; orianborovik@gmail.com
+  </footer>
+
+</div>
+
+</body>
+</html>

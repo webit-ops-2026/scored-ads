@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1200">
+<title>Scored.Ads — How It Works</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1200px;
+    height: 675px;
+    background: #0a0a0a;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .container {
+    width: 1120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 48px;
+  }
+
+  .header {
+    text-align: center;
+  }
+
+  .tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.6);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-size: 36px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  h1 span {
+    background: linear-gradient(135deg, #c8a96e 0%, #f0d090 50%, #c8a96e 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .steps {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    width: 100%;
+  }
+
+  .step {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding: 0 20px;
+  }
+
+  .step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: -1px;
+    top: 32px;
+    width: 1px;
+    height: 80px;
+    background: linear-gradient(180deg, transparent, rgba(255,255,255,0.12), transparent);
+  }
+
+  .arrow {
+    position: absolute;
+    right: -22px;
+    top: 28px;
+    color: rgba(255,255,255,0.2);
+    font-size: 20px;
+    z-index: 10;
+  }
+
+  .step-num {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 20px;
+  }
+
+  .step-icon {
+    font-size: 38px;
+    margin-bottom: 16px;
+    line-height: 1;
+  }
+
+  .step-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+
+  .step-desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.6;
+    max-width: 220px;
+  }
+
+  /* Score card visual in step 2 */
+  .score-preview {
+    margin-top: 20px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 14px 16px;
+    width: 200px;
+    text-align: left;
+  }
+
+  .score-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 11px;
+  }
+
+  .score-row:last-child { margin-bottom: 0; }
+
+  .hook-label {
+    color: rgba(255,255,255,0.5);
+    font-size: 10px;
+    max-width: 110px;
+    line-height: 1.3;
+  }
+
+  .score-badge {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 5px;
+    min-width: 44px;
+    text-align: center;
+  }
+
+  .score-high {
+    background: rgba(34,197,94,0.15);
+    color: #4ade80;
+    border: 1px solid rgba(34,197,94,0.25);
+  }
+  .score-mid {
+    background: rgba(234,179,8,0.12);
+    color: #facc15;
+    border: 1px solid rgba(234,179,8,0.2);
+  }
+  .score-low {
+    background: rgba(239,68,68,0.12);
+    color: #f87171;
+    border: 1px solid rgba(239,68,68,0.2);
+  }
+
+  /* Winner badge in step 3 */
+  .winner-card {
+    margin-top: 20px;
+    background: rgba(200,169,110,0.08);
+    border: 1px solid rgba(200,169,110,0.25);
+    border-radius: 10px;
+    padding: 16px;
+    width: 200px;
+    text-align: left;
+  }
+
+  .winner-tag {
+    display: inline-block;
+    background: rgba(200,169,110,0.2);
+    color: #c8a96e;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 100px;
+    margin-bottom: 10px;
+  }
+
+  .winner-score {
+    font-size: 32px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .winner-score small {
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.35);
+  }
+
+  .winner-hook {
+    font-size: 10px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.4;
+    margin-top: 8px;
+  }
+
+  /* Brief input visual for step 1 */
+  .brief-card {
+    margin-top: 20px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 14px 16px;
+    width: 200px;
+    text-align: left;
+  }
+
+  .field-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 6px;
+  }
+
+  .field-value {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.4;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .field-value:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .bottom-bar {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    padding-top: 4px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    width: 100%;
+    justify-content: center;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    margin-top: 2px;
+  }
+
+  .divider {
+    width: 1px;
+    height: 32px;
+    background: rgba(255,255,255,0.08);
+  }
+
+  .brand {
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="tag">Scored.Ads — How It Works</div>
+    <h1>Stop guessing if your ad will work.<br><span>Know before you spend.</span></h1>
+  </div>
+
+  <div class="steps">
+
+    <!-- Step 1 -->
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-icon">📋</div>
+      <div class="step-title">Submit your brief</div>
+      <div class="step-desc">Product image + one sentence about your audience. That's it. No calls, no intake forms.</div>
+      <div class="brief-card">
+        <div class="field-label">Product</div>
+        <div class="field-value">Lumé Night Serum — vitamin C, targets 25–40yo women with dull skin</div>
+        <div class="field-label">Goal</div>
+        <div class="field-value">Stop scroll, drive click to PDP</div>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step" style="position:relative;">
+      <div class="arrow">→</div>
+      <div class="step-num">02</div>
+      <div class="step-icon">🎯</div>
+      <div class="step-title">AI generates & scores 3 hooks</div>
+      <div class="step-desc">Each variation is scored across 4 metrics: scroll-stop, hook strength, retention, CTA clarity.</div>
+      <div class="score-preview">
+        <div class="score-row">
+          <div class="hook-label">Stop wasting money on serums that can't absorb</div>
+          <div class="score-badge score-high">88</div>
+        </div>
+        <div class="score-row">
+          <div class="hook-label">Your skin deserves better than generic Vitamin C</div>
+          <div class="score-badge score-mid">73</div>
+        </div>
+        <div class="score-row">
+          <div class="hook-label">Vitamin C serum for glowing skin in 30 days</div>
+          <div class="score-badge score-low">64</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step">
+      <div class="arrow" style="right: auto; left: -22px;">→</div>
+      <div class="step-num">03</div>
+      <div class="step-icon">🏆</div>
+      <div class="step-title">Winner delivered in 48h</div>
+      <div class="step-desc">Video ad + full score report. You see exactly why the winner beat the others — before spending a dollar.</div>
+      <div class="winner-card">
+        <div class="winner-tag">⭐ Winner</div>
+        <div class="winner-score">88<small> / 100</small></div>
+        <div class="winner-hook">"Stop wasting money on serums that can't absorb"</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="bottom-bar">
+    <div class="stat">
+      <div class="stat-num">48h</div>
+      <div class="stat-label">Turnaround</div>
+    </div>
+    <div class="divider"></div>
+    <div class="stat">
+      <div class="stat-num">$99</div>
+      <div class="stat-label">Per scored ad</div>
+    </div>
+    <div class="divider"></div>
+    <div class="stat">
+      <div class="stat-num">3 hooks</div>
+      <div class="stat-label">Tested, 1 shipped</div>
+    </div>
+    <div class="divider"></div>
+    <div class="stat">
+      <div class="stat-num">0</div>
+      <div class="stat-label">Calls required</div>
+    </div>
+    <div class="divider"></div>
+    <div class="brand">scored-ads.surge.sh</div>
+  </div>
+
+</div>
+</body>
+</html>

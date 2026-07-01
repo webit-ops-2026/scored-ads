@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Free Hook Audit — Scored.Ads</title>
+<style>
+  :root{
+    --bg:#F7F4EF;
+    --ink:#2A2724;
+    --muted:#6F6A63;
+    --line:#E7E1D7;
+    --accent:#C2693B;
+    --card:#FFFDF9;
+    --green:#2A6B47;
+    --green-bg:#D6F0E0;
+    --red:#8B2315;
+    --red-bg:#F9DDD9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
+  .wrap{max-width:680px;margin:0 auto;padding:0 24px}
+  header{padding:28px 0;display:flex;align-items:center;justify-content:space-between}
+  .logo{font-weight:700;letter-spacing:-.02em;font-size:19px}
+  .logo span{color:var(--accent)}
+
+  .hero{padding:48px 0 32px;text-align:center}
+  .hero .badge{display:inline-block;background:var(--green-bg);color:var(--green);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 14px;border-radius:100px;margin-bottom:18px}
+  .hero h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.03em;font-weight:700;line-height:1.1;margin-bottom:14px}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p{color:var(--muted);font-size:17px;max-width:54ch;margin:0 auto}
+
+  /* QUIZ */
+  #quiz{padding:8px 0 48px}
+  .q-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;margin-bottom:16px;display:none}
+  .q-card.active{display:block}
+  .q-num{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+  .q-text{font-size:20px;font-weight:700;letter-spacing:-.02em;margin-bottom:6px;line-height:1.25}
+  .q-sub{color:var(--muted);font-size:14px;margin-bottom:22px}
+  .q-options{display:flex;flex-direction:column;gap:10px}
+  .q-option{
+    background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px 18px;
+    cursor:pointer;font-size:15px;text-align:left;font-family:inherit;
+    transition:border-color .12s,background .12s;display:flex;align-items:center;gap:10px
+  }
+  .q-option:hover{border-color:var(--accent);background:rgba(194,105,59,.04)}
+  .q-option.selected{border-color:var(--accent);background:rgba(194,105,59,.06);font-weight:600}
+  .q-option .dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);flex-shrink:0;transition:background .12s,border-color .12s}
+  .q-option.selected .dot{background:var(--accent);border-color:var(--accent)}
+  .q-next{width:100%;margin-top:18px;background:var(--accent);color:#fff;border:none;border-radius:12px;padding:14px;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer;display:none;transition:opacity .15s}
+  .q-next:hover{opacity:.88}
+
+  /* EMAIL GATE */
+  #email-gate{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:36px;margin-bottom:16px;display:none;text-align:center}
+  #email-gate h2{font-size:22px;font-weight:700;margin-bottom:8px;letter-spacing:-.02em}
+  #email-gate p{color:var(--muted);font-size:15px;margin-bottom:22px}
+  #email-input{width:100%;padding:13px 16px;background:#fff;border:1.5px solid var(--line);border-radius:12px;font-size:15px;color:var(--ink);font-family:inherit;outline:none;transition:border-color .15s;margin-bottom:12px}
+  #email-input:focus{border-color:var(--accent)}
+  #email-submit{width:100%;background:var(--accent);color:#fff;border:none;border-radius:12px;padding:14px;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer}
+  #email-submit:hover{opacity:.88}
+
+  /* RESULTS */
+  #results{display:none;padding-bottom:48px}
+  .score-reveal{text-align:center;padding:48px 0 36px}
+  .score-circle{width:140px;height:140px;border-radius:50%;margin:0 auto 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+  .score-num-big{font-size:52px;font-weight:800;letter-spacing:-.04em;line-height:1;color:#fff}
+  .score-num-big small{font-size:14px;font-weight:400;opacity:.7;display:block}
+  .score-label-big{font-size:18px;font-weight:700;margin-bottom:6px;letter-spacing:-.01em}
+  .score-verdict{font-size:15px;color:var(--muted);max-width:48ch;margin:0 auto}
+
+  .audit-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;margin-bottom:14px}
+  .audit-card h3{font-size:16px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+  .audit-card .tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:100px;letter-spacing:.04em}
+  .tag-green{background:var(--green-bg);color:var(--green)}
+  .tag-red{background:var(--red-bg);color:var(--red)}
+  .tag-yellow{background:#FFF3CD;color:#7A5800}
+  .audit-card p{color:var(--muted);font-size:14px;line-height:1.6}
+  .audit-card strong{color:var(--ink)}
+
+  .upsell{background:var(--ink);color:#fff;border-radius:20px;padding:36px;text-align:center;margin-top:28px}
+  .upsell h2{font-size:22px;font-weight:700;margin-bottom:10px;letter-spacing:-.02em}
+  .upsell p{color:rgba(255,255,255,.55);font-size:15px;margin-bottom:24px}
+  .upsell a{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:14px 32px;border-radius:12px}
+  .upsell .nudge{color:rgba(255,255,255,.35);font-size:13px;margin-top:12px}
+
+  .progress-bar{height:3px;background:var(--line);border-radius:100px;margin-bottom:24px;overflow:hidden}
+  .progress-fill{height:100%;background:var(--accent);border-radius:100px;transition:width .35s ease}
+
+  footer{padding:32px 0;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+
+  @media(max-width:500px){
+    .hero h1{font-size:26px}
+    .audit-card,.upsell{padding:22px 18px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo"><a href="index.html" style="color:inherit;text-decoration:none">Scored<span>.</span>Ads</a></div>
+    <div style="font-size:13px;color:var(--muted)">Free audit</div>
+  </header>
+
+  <div class="hero">
+    <div class="badge">Free · 60 seconds · No card</div>
+    <h1>Is your hook <em>losing you money</em>?</h1>
+    <p>5 questions about your current ad hook. We score it across 4 virality metrics and tell you exactly what to fix — free.</p>
+  </div>
+
+  <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+
+  <div id="quiz">
+
+    <div class="q-card active" id="q1">
+      <div class="q-num">Question 1 of 5</div>
+      <div class="q-text">What does your ad's opening line do in the first 3 seconds?</div>
+      <div class="q-sub">The first 3 seconds determine if someone keeps watching or scrolls past.</div>
+      <div class="q-options">
+        <button class="q-option" onclick="selectOption(this,1,'a',18)"><div class="dot"></div>States a bold problem the viewer definitely has</button>
+        <button class="q-option" onclick="selectOption(this,1,'b',14)"><div class="dot"></div>Shows the product with a benefit claim ("Our serum reduces wrinkles")</button>
+        <button class="q-option" onclick="selectOption(this,1,'c',8)"><div class="dot"></div>Introduces the brand or founder first</button>
+        <button class="q-option" onclick="selectOption(this,1,'d',4)"><div class="dot"></div>Shows a lifestyle shot with no text or voiceover</button>
+      </div>
+      <button class="q-next" id="next1" onclick="nextQ(1)">Next →</button>
+    </div>
+
+    <div class="q-card" id="q2">
+      <div class="q-num">Question 2 of 5</div>
+      <div class="q-text">How specific is your hook to your target buyer?</div>
+      <div class="q-sub">Generic hooks get ignored. Specific hooks feel personal — like the ad was made for that exact person.</div>
+      <div class="q-options">
+        <button class="q-option" onclick="selectOption(this,2,'a',20)"><div class="dot"></div>Very specific — names the person, situation, or exact pain ("If you're a 35yo woman who's tried 12 serums and still has dark circles")</button>
+        <button class="q-option" onclick="selectOption(this,2,'b',13)"><div class="dot"></div>Somewhat specific — mentions the category or audience ("For skincare lovers")</button>
+        <button class="q-option" onclick="selectOption(this,2,'c',6)"><div class="dot"></div>Generic — could apply to anyone ("Tired of feeling tired?")</button>
+        <button class="q-option" onclick="selectOption(this,2,'d',3)"><div class="dot"></div>No hook — it just shows the product</button>
+      </div>
+      <button class="q-next" id="next2" onclick="nextQ(2)">Next →</button>
+    </div>
+
+    <div class="q-card" id="q3">
+      <div class="q-num">Question 3 of 5</div>
+      <div class="q-text">Does your hook create a curiosity gap?</div>
+      <div class="q-sub">A curiosity gap is a question your brain needs answered. It forces the viewer to keep watching to close the gap.</div>
+      <div class="q-options">
+        <button class="q-option" onclick="selectOption(this,3,'a',20)"><div class="dot"></div>Yes — the hook ends on a tension ("here's why it works") or an unexpected statement they need to resolve</button>
+        <button class="q-option" onclick="selectOption(this,3,'b',12)"><div class="dot"></div>Somewhat — there's an implied question but it's not sharp ("Our formula is different")</button>
+        <button class="q-option" onclick="selectOption(this,3,'c',5)"><div class="dot"></div>No — the hook explains everything upfront and gives them no reason to keep watching</button>
+        <button class="q-option" onclick="selectOption(this,3,'d',5)"><div class="dot"></div>No hook text at all</button>
+      </div>
+      <button class="q-next" id="next3" onclick="nextQ(3)">Next →</button>
+    </div>
+
+    <div class="q-card" id="q4">
+      <div class="q-num">Question 4 of 5</div>
+      <div class="q-text">What action does your ad want the viewer to take?</div>
+      <div class="q-sub">A strong CTA tells the viewer exactly one thing to do. Multiple CTAs = no CTA.</div>
+      <div class="q-options">
+        <button class="q-option" onclick="selectOption(this,4,'a',18)"><div class="dot"></div>One crystal-clear CTA with urgency ("Get 20% off — ends tonight → link in bio")</button>
+        <button class="q-option" onclick="selectOption(this,4,'b',12)"><div class="dot"></div>One CTA but no urgency ("Shop now at our website")</button>
+        <button class="q-option" onclick="selectOption(this,4,'c',6)"><div class="dot"></div>Multiple CTAs or a vague one ("Follow us for more tips and visit our store")</button>
+        <button class="q-option" onclick="selectOption(this,4,'d',3)"><div class="dot"></div>No CTA — the ad ends without telling the viewer what to do</button>
+      </div>
+      <button class="q-next" id="next4" onclick="nextQ(4)">Next →</button>
+    </div>
+
+    <div class="q-card" id="q5">
+      <div class="q-num">Question 5 of 5</div>
+      <div class="q-text">How does the visual in the first frame grab attention?</div>
+      <div class="q-sub">On TikTok/Instagram, you have 0.5s before a thumb swipes. The first frame determines the scroll-stop rate.</div>
+      <div class="q-options">
+        <button class="q-option" onclick="selectOption(this,5,'a',24)"><div class="dot"></div>Strong visual contrast, movement, or unexpected image — something that looks different from the feed around it</button>
+        <button class="q-option" onclick="selectOption(this,5,'b',14)"><div class="dot"></div>Clean product shot on a nice background — attractive but familiar</button>
+        <button class="q-option" onclick="selectOption(this,5,'c',7)"><div class="dot"></div>Standard lifestyle image — looks like every other brand ad</button>
+        <button class="q-option" onclick="selectOption(this,5,'d',3)"><div class="dot"></div>Mostly text or a static logo intro — low visual impact</button>
+      </div>
+      <button class="q-next" id="next5" onclick="showEmailGate()">See my score →</button>
+    </div>
+
+  </div><!-- #quiz -->
+
+  <div id="email-gate">
+    <h2>Your score is ready.</h2>
+    <p>Enter your email to see your Hook Audit — we'll send you a copy too.</p>
+    <input type="email" id="email-input" placeholder="your@email.com" />
+    <button id="email-submit" onclick="showResults()">Show my score →</button>
+    <div style="font-size:12px;color:var(--muted);margin-top:10px">No spam. One email with your audit, that's it.</div>
+  </div>
+
+  <div id="results">
+
+    <div class="score-reveal">
+      <div class="score-circle" id="scoreCircle">
+        <div class="score-num-big" id="scoreNum">0<small>/ 100</small></div>
+      </div>
+      <div class="score-label-big" id="scoreLabel">—</div>
+      <div class="score-verdict" id="scoreVerdict">—</div>
+    </div>
+
+    <div id="auditCards"></div>
+
+    <div class="upsell">
+      <h2>Want a version that scores 80+?</h2>
+      <p>Scored.Ads generates 3 tested hook variants from your product image, scores each one, and delivers the winner with a full report — in 48 hours.</p>
+      <a href="start.html">Get my scored ad — $99 →</a>
+      <div class="nudge">No calls. No agency. 48h delivery.</div>
+    </div>
+
+  </div>
+
+  <footer>© 2026 Scored.Ads &nbsp;·&nbsp; <a href="index.html" style="color:var(--muted)">Back to home</a></footer>
+
+</div>
+
+<script>
+var scores = {};
+var totalQuestions = 5;
+var answered = 0;
+
+function selectOption(btn, q, choice, points) {
+  var options = btn.parentElement.querySelectorAll('.q-option');
+  options.forEach(function(o){ o.classList.remove('selected'); });
+  btn.classList.add('selected');
+  scores['q'+q] = points;
+  var nextBtn = document.getElementById('next'+q);
+  if(nextBtn) nextBtn.style.display='block';
+}
+
+function nextQ(current) {
+  var currentCard = document.getElementById('q'+current);
+  var nextCard = document.getElementById('q'+(current+1));
+  currentCard.classList.remove('active');
+  if(nextCard) {
+    nextCard.classList.add('active');
+  }
+  answered = current;
+  var pct = (answered / totalQuestions) * 80;
+  document.getElementById('progressFill').style.width = pct + '%';
+}
+
+function showEmailGate() {
+  document.getElementById('q5').classList.remove('active');
+  document.getElementById('progressFill').style.width = '90%';
+  document.getElementById('email-gate').style.display='block';
+  document.getElementById('email-gate').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function showResults() {
+  var email = document.getElementById('email-input').value;
+  if(!email || !email.includes('@')) {
+    document.getElementById('email-input').focus();
+    return;
+  }
+
+  // Save lead to localStorage (no backend needed)
+  localStorage.setItem('audit_lead', JSON.stringify({email: email, scores: scores, date: new Date().toISOString()}));
+  // Email the user their own results (BCC Orian) — user sees their score, Orian gets a copy
+  var totalForEmail = Object.values(scores).reduce(function(a,b){ return a+b; }, 0);
+  var emailBody = 'Your Scored.Ads Hook Audit results:\n\nTotal score: ' + Math.min(Math.round(totalForEmail), 100) + '/100\n\nScores by dimension:\n- Opening statement: ' + (scores['q1']||0) + '/18\n- Specificity: ' + (scores['q2']||0) + '/20\n- Curiosity gap: ' + (scores['q3']||0) + '/20\n- CTA: ' + (scores['q4']||0) + '/18\n- First frame visual: ' + (scores['q5']||0) + '/24\n\nReply to this email if you want to see how a professionally scored ad would look — $99, 48h delivery.\n\norianborovik@gmail.com';
+  var mailtoLink = 'mailto:' + encodeURIComponent(email) + '?bcc=orianborovik%40gmail.com&subject=' + encodeURIComponent('Your Hook Audit Score — Scored.Ads') + '&body=' + encodeURIComponent(emailBody);
+  try { window.open(mailtoLink); } catch(e) {}
+
+  document.getElementById('email-gate').style.display='none';
+  document.getElementById('progressFill').style.width = '100%';
+  document.getElementById('results').style.display='block';
+  document.getElementById('results').scrollIntoView({behavior:'smooth',block:'start'});
+
+  var total = Object.values(scores).reduce(function(a,b){ return a+b; }, 0);
+  var maxTotal = 100; // 18+20+20+18+24 = 100
+  var finalScore = Math.min(Math.round(total), 100);
+
+  // Score circle color
+  var circle = document.getElementById('scoreCircle');
+  var numEl = document.getElementById('scoreNum');
+  numEl.innerHTML = finalScore + '<small>/ 100</small>';
+
+  var label, verdict, circleColor;
+  if(finalScore >= 75) {
+    label = 'Strong hook'; circleColor='#2A6B47';
+    verdict = 'Your hook has real stopping power. The weaknesses below are refinements, not rebuilds.';
+  } else if(finalScore >= 55) {
+    label = 'Average hook'; circleColor='#7A5800';
+    verdict = 'Your hook has potential but is leaking conversions on at least 2 dimensions. The fixes below are specific.';
+  } else if(finalScore >= 35) {
+    label = 'Weak hook'; circleColor='#8B4513';
+    verdict = 'Your hook is unlikely to stop the scroll. At this score, you\'re paying to run ads that people skip. Read the breakdown below.';
+  } else {
+    label = 'Hook needs rebuild'; circleColor='#8B2315';
+    verdict = 'This hook will cost you money at any ad spend. Before you run another dollar in ads, read the breakdown below — every fix is actionable.';
+  }
+  circle.style.background = circleColor;
+  document.getElementById('scoreLabel').textContent = label;
+  document.getElementById('scoreVerdict').textContent = verdict;
+
+  // Build audit cards
+  var q1s = scores['q1']||0, q2s = scores['q2']||0, q3s = scores['q3']||0, q4s = scores['q4']||0, q5s = scores['q5']||0;
+
+  var cards = [
+    {
+      title:'Opening statement',
+      score: q1s, max:18,
+      good: q1s>=14 ? 'Your opening targets a real pain — that\'s what stops a scroll.' : null,
+      fix: q1s<14 ? 'Lead with a problem the viewer <strong>definitely has</strong>, not a product claim. "You\'re wasting $200/month on a serum that can\'t absorb" stops more scrolls than "Our serum brightens skin."' : null
+    },
+    {
+      title:'Specificity',
+      score: q2s, max:20,
+      good: q2s>=13 ? 'Good specificity. The hook feels made for someone, not everyone.' : null,
+      fix: q2s<13 ? 'Generic hooks are invisible. Add ONE specific detail: age range, situation, or exact symptom. "For women in their 30s who\'ve tried 8 products and still see X" converts at 3-4x a generic claim.' : null
+    },
+    {
+      title:'Curiosity gap',
+      score: q3s, max:20,
+      good: q3s>=12 ? 'The hook creates tension. Viewers feel pulled to watch to resolve it.' : null,
+      fix: q3s<12 ? 'End your hook mid-sentence or on an unexpected claim. "I stopped using moisturizer for 90 days — here\'s what happened" forces the watch. A hook that explains everything gives no reason to keep watching.' : null
+    },
+    {
+      title:'Call to action',
+      score: q4s, max:18,
+      good: q4s>=12 ? 'Clear CTA. Good. Most ads fail here.' : null,
+      fix: q4s<12 ? 'One CTA, one action, one reason to act NOW. Remove everything else. "Shop now" does nothing. "Get 20% off — expires midnight → link in bio" creates urgency and a specific next step.' : null
+    },
+    {
+      title:'First-frame visual',
+      score: q5s, max:24,
+      good: q5s>=14 ? 'Strong first frame. The visual does the heavy lifting before the hook text even lands.' : null,
+      fix: q5s<14 ? 'Your first frame looks like the feed around it. Pattern-interrupt works: unexpected color, unusual angle, or motion in frame that stops the eye. Scroll your own feed and note what made YOU pause — use that energy.' : null
+    }
+  ];
+
+  var container = document.getElementById('auditCards');
+  container.innerHTML = '';
+  cards.forEach(function(c) {
+    var pct = Math.round((c.score/c.max)*100);
+    var tagClass = pct>=70 ? 'tag-green' : pct>=45 ? 'tag-yellow' : 'tag-red';
+    var tagText = pct>=70 ? 'Strong' : pct>=45 ? 'Needs work' : 'Weak';
+    var detail = c.good ? '<p>'+c.good+'</p>' : '<p>'+c.fix+'</p>';
+    container.innerHTML += '<div class="audit-card"><h3>'+c.title+'<span class="tag '+tagClass+'">'+pct+'/100 — '+tagText+'</span></h3>'+detail+'</div>';
+  });
+}
+</script>
+</body>
+</html>
